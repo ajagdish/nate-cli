@@ -32,6 +32,23 @@
 - **Data Storage:** in-memory, optional lightweight DB (`Badger` or `BoltDB`)  
 - **Logging:** `log` (standard) or `logrus`  
 
+## The 3 main layers
+┌───────────────────────────┐
+│ CLI / UI (cobra)          │  ← on-demand queries
+└────────────┬──────────────┘
+             │
+┌────────────▼──────────────┐
+│ Core Engine (Go routines) │  ← always running
+│ - collectors              │
+│ - aggregators             │
+│ - alerting                │
+└────────────┬──────────────┘
+             │
+┌────────────▼──────────────┐
+│ Storage / State           │  ← in-memory or DB
+└───────────────────────────┘
+
+
 ---
 
 ## Installation
